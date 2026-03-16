@@ -30,442 +30,118 @@
 }
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 html { height: 100%; }
-body {
-  font-family: 'Geist', sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  min-height: 100vh;
-  font-size: 14px;
-  line-height: 1.6;
-  display: flex;
-}
-
-/* Sidebar */
-.sidebar {
-  width: 220px;
-  min-height: 100vh;
-  background: var(--surface);
-  border-right: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  padding: 24px 16px;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  flex-shrink: 0;
-}
-.logo {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 32px;
-  padding: 0 4px;
-}
-.logo-mark {
-  width: 24px;
-  height: 24px;
-  background: var(--green);
-  border-radius: 5px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
+body { font-family: 'Geist', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 14px; line-height: 1.6; display: flex; }
+.sidebar { width: 220px; min-height: 100vh; background: var(--surface); border-right: 1px solid var(--border); display: flex; flex-direction: column; padding: 24px 16px; position: sticky; top: 0; height: 100vh; flex-shrink: 0; }
+.logo { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; padding: 0 4px; }
+.logo-mark { width: 24px; height: 24px; background: var(--green); border-radius: 5px; display: flex; align-items: center; justify-content: center; }
 .logo-mark svg { width: 14px; height: 14px; }
-.logo-text {
-  font-family: 'Geist Mono', monospace;
-  font-size: 15px;
-  font-weight: 600;
-  color: var(--text);
-  letter-spacing: -0.02em;
-}
+.logo-text { font-family: 'Geist Mono', monospace; font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: -0.02em; }
 .nav { display: flex; flex-direction: column; gap: 2px; }
-.nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: var(--radius);
-  cursor: pointer;
-  font-size: 13px;
-  color: var(--text2);
-  border: none;
-  background: none;
-  width: 100%;
-  text-align: left;
-  font-family: 'Geist', sans-serif;
-  transition: color 0.1s, background 0.1s;
-  position: relative;
-}
+.nav-item { display: flex; align-items: center; gap: 10px; padding: 8px 10px; border-radius: var(--radius); cursor: pointer; font-size: 13px; color: var(--text2); border: none; background: none; width: 100%; text-align: left; font-family: 'Geist', sans-serif; transition: color 0.1s, background 0.1s; position: relative; }
 .nav-item:hover { color: var(--text); background: var(--surface2); }
 .nav-item.active { color: var(--text); background: var(--surface2); }
-.nav-item.active::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  background: var(--green);
-  border-radius: 2px;
-}
-.nav-icon {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--text3);
-  width: 18px;
-  text-align: center;
-}
+.nav-item.active::before { content: ''; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; background: var(--green); border-radius: 2px; }
+.nav-icon { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--text3); width: 18px; text-align: center; }
 .nav-item.active .nav-icon { color: var(--green); }
-.sidebar-bottom {
-  margin-top: auto;
-  padding: 0 4px;
-}
-.api-status {
-  font-family: 'Geist Mono', monospace;
-  font-size: 10px;
-  color: var(--text3);
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.api-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--text3);
-}
-.api-dot.connected { background: var(--green); }
-
-/* Main */
-.main {
-  flex: 1;
-  padding: 40px 48px;
-  max-width: 760px;
-  overflow-y: auto;
-}
+.nav-divider { border: none; border-top: 1px solid var(--border); margin: 8px 0; }
+.sidebar-bottom { margin-top: auto; padding: 0 4px; display: flex; flex-direction: column; gap: 8px; }
+.sidebar-status { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--text3); display: flex; align-items: center; gap: 6px; }
+.status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text3); flex-shrink: 0; }
+.status-dot.on { background: var(--green); }
+.main { flex: 1; padding: 40px 48px; max-width: 760px; overflow-y: auto; }
 .panel { display: none; }
 .panel.active { display: block; }
-
-/* API Banner */
-.api-banner {
-  background: var(--surface2);
-  border: 1px solid var(--border2);
-  border-radius: var(--radius-lg);
-  padding: 16px 20px;
-  margin-bottom: 32px;
-  animation: fadeIn 0.3s ease;
-}
-.api-banner-title {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--green);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 6px;
-}
-.api-banner p {
-  font-size: 13px;
-  color: var(--text2);
-  margin-bottom: 12px;
-  line-height: 1.6;
-}
-.api-banner a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border2); }
-.api-row { display: flex; gap: 8px; }
-.api-row input {
-  flex: 1;
-  font-family: 'Geist Mono', monospace;
-  font-size: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border2);
-  border-radius: var(--radius);
-  padding: 8px 12px;
-  color: var(--text);
-  outline: none;
-  transition: border-color 0.15s;
-}
-.api-row input:focus { border-color: var(--green); }
-.api-saved {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--green);
-  margin-bottom: 32px;
-  animation: fadeIn 0.3s ease;
-}
-.api-saved-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); }
-
-/* Panel header */
 .panel-head { margin-bottom: 28px; }
-.panel-head h1 {
-  font-size: 22px;
-  font-weight: 500;
-  color: var(--text);
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
-}
+.panel-head h1 { font-size: 22px; font-weight: 500; color: var(--text); letter-spacing: -0.02em; margin-bottom: 4px; }
 .panel-head p { font-size: 13px; color: var(--text2); }
-
-/* Form elements */
-.field { margin-bottom: 20px; }
-.field-label {
-  font-family: 'Geist Mono', monospace;
-  font-size: 10px;
-  font-weight: 500;
-  color: var(--text3);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 8px;
+.setup-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-bottom: 20px; }
+.setup-step { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--green); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
+.setup-card h2 { font-size: 17px; font-weight: 500; color: var(--text); margin-bottom: 6px; letter-spacing: -0.01em; }
+.setup-card p { font-size: 13px; color: var(--text2); margin-bottom: 20px; line-height: 1.6; }
+.setup-card a { color: var(--text); text-decoration: underline; text-decoration-color: var(--border2); }
+.field { margin-bottom: 16px; }
+.field-label { font-family: 'Geist Mono', monospace; font-size: 10px; font-weight: 500; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+input[type="text"], input[type="password"] {
+  width: 100%; font-family: 'Geist', sans-serif; font-size: 13px; background: var(--surface); border: 1px solid var(--border2); border-radius: var(--radius); padding: 10px 14px; color: var(--text); outline: none; transition: border-color 0.15s;
 }
-textarea {
-  width: 100%;
-  font-family: 'Geist', sans-serif;
-  font-size: 13px;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 14px 16px;
-  color: var(--text);
-  resize: vertical;
-  min-height: 160px;
-  line-height: 1.7;
-  transition: border-color 0.15s;
-  outline: none;
-}
+input:focus { border-color: var(--green); }
+input::placeholder { color: var(--text3); }
+textarea { width: 100%; font-family: 'Geist', sans-serif; font-size: 13px; background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 14px 16px; color: var(--text); resize: vertical; min-height: 160px; line-height: 1.7; transition: border-color 0.15s; outline: none; }
 textarea:focus { border-color: var(--border2); }
 textarea.sm { min-height: 90px; }
+textarea.short { min-height: 80px; }
 textarea::placeholder { color: var(--text3); }
-
-/* Buttons */
-.btn {
-  padding: 9px 18px;
-  font-size: 13px;
-  font-family: 'Geist', sans-serif;
-  font-weight: 500;
-  border-radius: var(--radius);
-  cursor: pointer;
-  border: 1px solid var(--border2);
-  background: var(--surface2);
-  color: var(--text2);
-  transition: all 0.12s;
-  letter-spacing: -0.01em;
-}
-.btn:hover { background: var(--surface3); color: var(--text); border-color: var(--border2); }
-.btn-primary {
-  background: var(--green);
-  color: #000;
-  border-color: var(--green);
-  font-weight: 500;
-}
+.btn { padding: 9px 18px; font-size: 13px; font-family: 'Geist', sans-serif; font-weight: 500; border-radius: var(--radius); cursor: pointer; border: 1px solid var(--border2); background: var(--surface2); color: var(--text2); transition: all 0.12s; letter-spacing: -0.01em; }
+.btn:hover { background: var(--surface3); color: var(--text); }
+.btn-primary { background: var(--green); color: #000; border-color: var(--green); }
 .btn-primary:hover { opacity: 0.9; }
 .btn-sm { padding: 6px 14px; font-size: 12px; }
 .btn-row { display: flex; gap: 8px; margin-top: 16px; flex-wrap: wrap; align-items: center; }
-
-/* Chips */
-.chip-group { display: flex; gap: 4px; flex-wrap: wrap; }
-.chip {
-  padding: 5px 12px;
-  font-size: 12px;
-  font-family: 'Geist Mono', monospace;
-  border-radius: 20px;
-  cursor: pointer;
-  border: 1px solid var(--border);
-  background: var(--surface2);
-  color: var(--text2);
-  transition: all 0.12s;
-  letter-spacing: 0.02em;
-}
-.chip:hover { border-color: var(--border2); color: var(--text); }
-.chip.on { background: var(--green-dim); border-color: var(--green-border); color: var(--green); }
-
-/* Loading */
-.loading {
-  display: none;
-  align-items: center;
-  gap: 10px;
-  padding: 16px 0;
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--text3);
-  letter-spacing: 0.06em;
-}
-.loading.show { display: flex; }
+.scan-zone { border: 1px dashed var(--border2); border-radius: var(--radius-lg); padding: 20px; margin-bottom: 20px; background: var(--surface); }
+.scan-zone-title { font-family: 'Geist Mono', monospace; font-size: 11px; font-weight: 500; color: var(--text2); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.scan-zone-sub { font-size: 12px; color: var(--text3); margin-bottom: 14px; line-height: 1.6; }
+.scan-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.scan-status { font-size: 12px; color: var(--text3); }
+.scan-status.ok { color: var(--green); }
+.scan-status.err { color: var(--red); }
+.scan-loading { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--text3); display: none; align-items: center; gap: 8px; margin-top: 10px; }
+.scan-loading.show { display: flex; }
 .ld { display: flex; gap: 3px; }
-.ld span {
-  width: 3px;
-  height: 3px;
-  border-radius: 50%;
-  background: var(--green);
-  animation: pulse 1.2s infinite;
-}
+.ld span { width: 3px; height: 3px; border-radius: 50%; background: var(--green); animation: pulse 1.2s infinite; }
 .ld span:nth-child(2) { animation-delay: 0.2s; }
 .ld span:nth-child(3) { animation-delay: 0.4s; }
 @keyframes pulse { 0%,80%,100% { opacity: 0.15; transform: scale(0.8); } 40% { opacity: 1; transform: scale(1); } }
-
-/* Result card */
-.result {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  margin-top: 20px;
-  animation: fadeIn 0.25s ease;
-}
+.or-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0; }
+.or-line { flex: 1; border: none; border-top: 1px solid var(--border); }
+.or-text { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; }
+.chip-group { display: flex; gap: 4px; flex-wrap: wrap; }
+.chip { padding: 5px 12px; font-size: 12px; font-family: 'Geist Mono', monospace; border-radius: 20px; cursor: pointer; border: 1px solid var(--border); background: var(--surface2); color: var(--text2); transition: all 0.12s; letter-spacing: 0.02em; }
+.chip:hover { border-color: var(--border2); color: var(--text); }
+.chip.on { background: var(--green-dim); border-color: var(--green-border); color: var(--green); }
+.loading { display: none; align-items: center; gap: 10px; padding: 16px 0; font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--text3); letter-spacing: 0.06em; }
+.loading.show { display: flex; }
+.result { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-top: 20px; animation: fadeIn 0.25s ease; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-
 .score-header { display: flex; align-items: flex-start; gap: 16px; margin-bottom: 20px; }
-.score-badge {
-  width: 64px;
-  height: 64px;
-  border-radius: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: 'Geist Mono', monospace;
-  font-size: 26px;
-  font-weight: 600;
-  flex-shrink: 0;
-  letter-spacing: -0.03em;
-}
+.score-badge { width: 64px; height: 64px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-family: 'Geist Mono', monospace; font-size: 26px; font-weight: 600; flex-shrink: 0; letter-spacing: -0.03em; }
 .score-badge.high { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
 .score-badge.mid { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
 .score-badge.low { background: var(--red-dim); color: var(--red); border: 1px solid var(--red-border); }
 .score-info { flex: 1; }
 .score-verdict { font-size: 18px; font-weight: 500; color: var(--text); letter-spacing: -0.02em; margin-bottom: 4px; }
 .score-summary { font-size: 13px; color: var(--text2); line-height: 1.6; }
-
 .divider { border: none; border-top: 1px solid var(--border); margin: 18px 0; }
-
 .bars { display: grid; gap: 10px; }
 .bar-row { display: flex; align-items: center; gap: 12px; }
-.bar-label {
-  font-family: 'Geist Mono', monospace;
-  font-size: 10px;
-  color: var(--text3);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  width: 100px;
-  flex-shrink: 0;
-}
+.bar-label { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--text3); letter-spacing: 0.06em; text-transform: uppercase; width: 100px; flex-shrink: 0; }
 .bar-track { flex: 1; height: 3px; background: var(--surface3); border-radius: 2px; }
 .bar-fill { height: 3px; border-radius: 2px; background: var(--green); transition: width 0.6s cubic-bezier(0.4,0,0.2,1); }
-.bar-pct {
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  color: var(--text3);
-  min-width: 32px;
-  text-align: right;
-}
-
-.meta-label {
-  font-family: 'Geist Mono', monospace;
-  font-size: 10px;
-  color: var(--text3);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 8px;
-  display: block;
-}
+.bar-pct { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--text3); min-width: 32px; text-align: right; }
+.meta-label { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--text3); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; display: block; }
 .tags { display: flex; flex-wrap: wrap; gap: 5px; }
-.tag {
-  padding: 3px 9px;
-  border-radius: 20px;
-  font-family: 'Geist Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.02em;
-}
+.tag { padding: 3px 9px; border-radius: 20px; font-family: 'Geist Mono', monospace; font-size: 11px; letter-spacing: 0.02em; }
 .tag-g { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
 .tag-r { background: var(--red-dim); color: var(--red); border: 1px solid var(--red-border); }
-
 .highlights { list-style: none; display: grid; gap: 6px; }
-.highlights li {
-  font-size: 13px;
-  color: var(--text2);
-  padding-left: 16px;
-  position: relative;
-  line-height: 1.5;
-}
-.highlights li::before {
-  content: '›';
-  position: absolute;
-  left: 0;
-  color: var(--green);
-  font-size: 14px;
-  line-height: 1.4;
-}
-
-.concern-card {
-  background: var(--amber-dim);
-  border: 1px solid rgba(245,158,11,0.2);
-  border-radius: var(--radius);
-  padding: 10px 14px;
-  font-size: 13px;
-  color: var(--amber);
-  margin-top: 14px;
-  line-height: 1.5;
-}
-
+.highlights li { font-size: 13px; color: var(--text2); padding-left: 16px; position: relative; line-height: 1.5; }
+.highlights li::before { content: '›'; position: absolute; left: 0; color: var(--green); font-size: 14px; line-height: 1.4; }
+.concern-card { background: var(--amber-dim); border: 1px solid rgba(245,158,11,0.2); border-radius: var(--radius); padding: 10px 14px; font-size: 13px; color: var(--amber); margin-top: 14px; line-height: 1.5; }
 .rec-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 12px; }
-.rec-badge {
-  font-family: 'Geist Mono', monospace;
-  font-size: 12px;
-  font-weight: 600;
-  padding: 5px 12px;
-  border-radius: var(--radius);
-  letter-spacing: 0.04em;
-}
+.rec-badge { font-family: 'Geist Mono', monospace; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: var(--radius); letter-spacing: 0.04em; }
 .rec-yes { background: var(--green-dim); color: var(--green); border: 1px solid var(--green-border); }
 .rec-maybe { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
 .rec-skip { background: var(--red-dim); color: var(--red); border: 1px solid var(--red-border); }
 .tip-text { font-size: 12px; color: var(--text3); margin-top: 5px; font-style: italic; line-height: 1.5; }
-
-/* Output */
-.output-card {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  padding: 24px;
-  margin-top: 20px;
-  animation: fadeIn 0.25s ease;
-}
-.output-text {
-  font-family: 'Geist', sans-serif;
-  font-size: 14px;
-  line-height: 1.85;
-  color: var(--text2);
-  white-space: pre-wrap;
-}
-
-/* Q blocks */
+.output-card { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 24px; margin-top: 20px; animation: fadeIn 0.25s ease; }
+.output-text { font-family: 'Geist', sans-serif; font-size: 14px; line-height: 1.85; color: var(--text2); white-space: pre-wrap; }
 .q-block { margin-bottom: 16px; }
-.q-num {
-  font-family: 'Geist Mono', monospace;
-  font-size: 10px;
-  color: var(--text3);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  display: block;
-  margin-bottom: 8px;
-}
-
-/* Options row */
+.q-num { font-family: 'Geist Mono', monospace; font-size: 10px; color: var(--text3); letter-spacing: 0.1em; text-transform: uppercase; display: block; margin-bottom: 8px; }
 .options-row { display: flex; gap: 20px; margin-bottom: 20px; flex-wrap: wrap; }
 .option-group { display: flex; flex-direction: column; gap: 8px; }
-
-/* Error */
-.error-card {
-  background: var(--red-dim);
-  border: 1px solid var(--red-border);
-  border-radius: var(--radius);
-  padding: 12px 16px;
-  font-size: 13px;
-  color: var(--red);
-  margin-top: 16px;
-}
-
+.error-card { background: var(--red-dim); border: 1px solid var(--red-border); border-radius: var(--radius); padding: 12px 16px; font-size: 13px; color: var(--red); margin-top: 16px; }
+.profile-bar { background: var(--surface2); border: 1px solid var(--border); border-radius: var(--radius); padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; gap: 10px; }
+.profile-bar-info { font-family: 'Geist Mono', monospace; font-size: 11px; color: var(--text2); display: flex; align-items: center; gap: 8px; }
+.profile-bar-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
 @media (max-width: 680px) {
   body { flex-direction: column; }
   .sidebar { width: 100%; height: auto; min-height: auto; position: relative; flex-direction: row; flex-wrap: wrap; padding: 16px; gap: 8px; }
@@ -488,32 +164,39 @@ textarea::placeholder { color: var(--text3); }
     <span class="logo-text">Scout</span>
   </div>
   <nav class="nav">
-    <button class="nav-item active" onclick="sw('eval', this)">
+    <button class="nav-item active" onclick="sw('eval', this)" id="nav-eval">
       <span class="nav-icon">01</span> Evaluate
     </button>
-    <button class="nav-item" onclick="sw('cover', this)">
+    <button class="nav-item" onclick="sw('cover', this)" id="nav-cover">
       <span class="nav-icon">02</span> Cover letter
     </button>
-    <button class="nav-item" onclick="sw('questions', this)">
+    <button class="nav-item" onclick="sw('questions', this)" id="nav-questions">
       <span class="nav-icon">03</span> App questions
+    </button>
+    <hr class="nav-divider">
+    <button class="nav-item" onclick="sw('profile', this)" id="nav-profile">
+      <span class="nav-icon">—</span> My profile
     </button>
   </nav>
   <div class="sidebar-bottom">
-    <div class="api-status" id="sidebar-status">
-      <div class="api-dot" id="status-dot"></div>
-      <span id="status-text">No API key</span>
+    <div class="sidebar-status">
+      <div class="status-dot" id="key-dot"></div>
+      <span id="key-status-text">No API key</span>
+    </div>
+    <div class="sidebar-status">
+      <div class="status-dot" id="profile-dot"></div>
+      <span id="profile-status-text">No profile</span>
     </div>
   </div>
 </aside>
 
 <main class="main">
-  <div id="api-area"></div>
-
   <div id="p-eval" class="panel active">
     <div class="panel-head">
       <h1>Evaluate</h1>
       <p>Paste any job post and get an honest fit score against your profile.</p>
     </div>
+    <div id="eval-profile-bar"></div>
     <div class="field">
       <label class="field-label">Job description</label>
       <textarea id="jd" placeholder="Paste the full job post here — title, description, requirements, everything..."></textarea>
@@ -595,59 +278,226 @@ textarea::placeholder { color: var(--text3); }
     </div>
     <div id="qa-out"></div>
   </div>
+
+  <div id="p-profile" class="panel">
+    <div class="panel-head">
+      <h1>My profile</h1>
+      <p>Your profile powers every evaluation and piece of writing Scout generates.</p>
+    </div>
+    <div id="profile-main-area"></div>
+  </div>
 </main>
 
 <script>
-const PROFILE = `Nick is a Senior UX/UI and Product Designer with nearly 10 years of experience.
-Core skills: Product Design, UX/UI Design, Brand Identity, Design Systems, SaaS platforms, B2B dashboards, complex workflows, Figma, motion graphics, packaging, web design, AI-assisted design workflows.
-Work history:
-- Senior UX/UI Designer at LiveBy (2023-present): SaaS platform for real estate data and neighborhood insights. Complex data-heavy dashboard design.
-- UX/UI and Brand Designer at Brandzooka (2021-2023): Self-serve programmatic advertising platform. Full product and brand redesign.
-- Owner and Lead Designer at A New Design Co (2019-2024): Brand identities, packaging, marketing materials, UX and web design.
-- Senior Graphic Designer at Green Dragon (2018-2020): Advertising agency. Visual systems, campaign work, print and digital.
-Education: BA Interdisciplinary Art and Design, University of North Texas (2010-2015).
-Strengths: data-heavy dashboards, B2B SaaS, complex user workflows, design systems, Figma-native, AI workflow integration (Cursor, v0, Lovable, Vercel, GitHub), brand and product hybrid work.
-Writing style: no em dashes, no third-person, no corporate fluff, short paragraphs, direct conversational sentences, first person.`;
-
 let tone = 'direct and confident, no fluff';
 let len = '3 tight paragraphs, under 200 words';
 
 function getKey() { return localStorage.getItem('scout_key') || ''; }
+function getProfile() { try { return JSON.parse(localStorage.getItem('scout_profile')); } catch(e) { return null; } }
 
-function initApiArea() {
-  const area = document.getElementById('api-area');
-  const dot = document.getElementById('status-dot');
-  const statusText = document.getElementById('status-text');
-  if (getKey()) {
-    area.innerHTML = '';
-    dot.classList.add('connected');
-    statusText.textContent = 'API connected';
+function profileToString() {
+  const p = getProfile();
+  if (!p) return '';
+  return `Name: ${p.name}\nRole: ${p.role}\nSkills: ${p.skills}\nWork history: ${p.work}\nRate: ${p.rate}\nStrengths: ${p.strengths}\nWriting style: no em dashes, no corporate fluff, first person, direct and conversational.`;
+}
+
+function updateSidebarStatus() {
+  const kd = document.getElementById('key-dot');
+  const kt = document.getElementById('key-status-text');
+  const pd = document.getElementById('profile-dot');
+  const pt = document.getElementById('profile-status-text');
+  if (getKey()) { kd.classList.add('on'); kt.textContent = 'API connected'; }
+  else { kd.classList.remove('on'); kt.textContent = 'No API key'; }
+  const p = getProfile();
+  if (p) { pd.classList.add('on'); pt.textContent = p.name || 'Profile saved'; }
+  else { pd.classList.remove('on'); pt.textContent = 'No profile'; }
+}
+
+function updateEvalProfileBar() {
+  const bar = document.getElementById('eval-profile-bar');
+  if (!bar) return;
+  const p = getProfile();
+  if (p) {
+    bar.innerHTML = `<div class="profile-bar"><div class="profile-bar-info"><div class="profile-bar-dot"></div>${p.name}, ${p.role}</div><button class="btn btn-sm" onclick="sw('profile', document.getElementById('nav-profile'))">Edit profile</button></div>`;
   } else {
-    area.innerHTML = `<div class="api-banner">
-      <div class="api-banner-title">Setup required</div>
-      <p>Scout uses the Claude API to evaluate jobs and write application content. Add your Anthropic API key to get started. It's stored locally in your browser only. <a href="https://console.anthropic.com/settings/keys" target="_blank">Get a key</a></p>
-      <div class="api-row">
-        <input type="password" id="api-input" placeholder="sk-ant-..." />
-        <button class="btn btn-primary btn-sm" onclick="saveKey()">Connect</button>
-      </div>
-    </div>`;
-    dot.classList.remove('connected');
-    statusText.textContent = 'No API key';
+    bar.innerHTML = `<div class="profile-bar" style="border-color:rgba(248,113,113,0.3);"><div class="profile-bar-info" style="color:var(--red);">No profile set up yet</div><button class="btn btn-sm" onclick="sw('profile', document.getElementById('nav-profile'))">Set up profile</button></div>`;
   }
 }
 
-function saveKey() {
-  const k = document.getElementById('api-input')?.value.trim();
-  if (!k) return;
-  localStorage.setItem('scout_key', k);
-  initApiArea();
-}
+window.onload = () => {
+  renderProfilePanel();
+  updateSidebarStatus();
+  updateEvalProfileBar();
+  if (!getKey() || !getProfile()) {
+    sw('profile', document.getElementById('nav-profile'));
+  }
+};
 
 function sw(name, el) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
   document.getElementById('p-' + name).classList.add('active');
   el.classList.add('active');
+  if (name === 'profile') renderProfilePanel();
+  updateEvalProfileBar();
+}
+
+function renderProfilePanel() {
+  const area = document.getElementById('profile-main-area');
+  if (!area) return;
+  const hasKey = getKey();
+  const p = getProfile();
+  let html = '';
+
+  if (!hasKey) {
+    html += `<div class="setup-card">
+      <div class="setup-step">Step 01</div>
+      <h2>Connect your API key</h2>
+      <p>Scout uses the Claude API to evaluate jobs and write application content. Get a free key at <a href="https://console.anthropic.com/settings/keys" target="_blank">console.anthropic.com</a>. Stored locally in your browser only.</p>
+      <div class="field">
+        <label class="field-label">Anthropic API key</label>
+        <input type="password" id="api-input" placeholder="sk-ant-..." />
+      </div>
+      <button class="btn btn-primary" onclick="saveKey()">Connect</button>
+    </div>`;
+  } else {
+    html += `<div class="setup-card" style="padding:14px 20px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;">
+        <div class="profile-bar-info"><div class="profile-bar-dot"></div><span style="font-family:'Geist Mono',monospace;font-size:11px;color:var(--text2);">API key connected</span></div>
+        <button class="btn btn-sm" onclick="resetKey()">Change key</button>
+      </div>
+    </div>`;
+  }
+
+  const step = hasKey ? 'Step 02' : 'Step 02';
+  html += `<div class="setup-card">
+    <div class="setup-step">${p ? 'Profile' : 'Step 02'}</div>
+    <h2>${p ? 'Edit your profile' : 'Set up your profile'}</h2>
+    <p>Your profile is what powers every evaluation and writing output. Upload screenshots of your LinkedIn or resume, or fill in manually. The more detail you add, the better the results.</p>
+    <div class="scan-zone">
+      <div class="scan-zone-title">Scan from screenshots</div>
+      <div class="scan-zone-sub">Screenshot your LinkedIn profile, resume, or any job profile page in sections and upload all at once. Claude reads every image and fills in your details automatically.</div>
+      <div class="scan-row">
+        <input type="file" id="profile-img" accept="image/*" multiple style="display:none;" onchange="handleScan(this)">
+        <button class="btn btn-sm" onclick="document.getElementById('profile-img').click()">Choose screenshots</button>
+        <span class="scan-status" id="scan-status"></span>
+      </div>
+      <div class="scan-loading" id="scan-loading">
+        <div class="ld"><span></span><span></span><span></span></div>
+        READING SCREENSHOTS
+      </div>
+    </div>
+    <div class="or-divider">
+      <div class="or-line"></div>
+      <span class="or-text">or fill in manually</span>
+      <div class="or-line"></div>
+    </div>
+    <div class="field"><label class="field-label">Your name</label><input type="text" id="p-name" placeholder="e.g. Alex Chen" value="${p ? p.name : ''}"></div>
+    <div class="field"><label class="field-label">Your role / title</label><input type="text" id="p-role" placeholder="e.g. Senior Product Designer" value="${p ? p.role : ''}"></div>
+    <div class="field"><label class="field-label">Skills (comma separated)</label><input type="text" id="p-skills" placeholder="e.g. UX/UI Design, Figma, Design Systems, SaaS, B2B" value="${p ? p.skills : ''}"></div>
+    <div class="field"><label class="field-label">Work history</label><textarea id="p-work" class="short" placeholder="e.g. Senior Designer at Acme (2022-present), SaaS platform. Lead Designer at Studio XYZ (2019-2022), brand identity.">${p ? p.work : ''}</textarea></div>
+    <div class="field"><label class="field-label">Hourly rate (optional)</label><input type="text" id="p-rate" placeholder="e.g. $75/hr or leave blank" value="${p ? p.rate : ''}"></div>
+    <div class="field"><label class="field-label">Strengths and specialties</label><input type="text" id="p-strengths" placeholder="e.g. data dashboards, complex workflows, Figma-native, design systems" value="${p ? p.strengths : ''}"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="saveProfile()">${p ? 'Save changes' : 'Save profile'}</button>
+      ${p ? '<button class="btn btn-sm" onclick="clearProfile()">Clear profile</button>' : ''}
+    </div>
+    ${p ? '<div style="font-family:\'Geist Mono\',monospace;font-size:10px;color:var(--green);margin-top:12px;letter-spacing:0.06em;">PROFILE ACTIVE</div>' : ''}
+  </div>`;
+
+  area.innerHTML = html;
+}
+
+function saveKey() {
+  const k = document.getElementById('api-input')?.value.trim();
+  if (!k) return;
+  localStorage.setItem('scout_key', k);
+  updateSidebarStatus();
+  renderProfilePanel();
+}
+
+function resetKey() {
+  localStorage.removeItem('scout_key');
+  updateSidebarStatus();
+  renderProfilePanel();
+}
+
+function saveProfile() {
+  const p = {
+    name: document.getElementById('p-name')?.value.trim() || '',
+    role: document.getElementById('p-role')?.value.trim() || '',
+    skills: document.getElementById('p-skills')?.value.trim() || '',
+    work: document.getElementById('p-work')?.value.trim() || '',
+    rate: document.getElementById('p-rate')?.value.trim() || '',
+    strengths: document.getElementById('p-strengths')?.value.trim() || ''
+  };
+  if (!p.name || !p.role) { alert('Please add at least your name and role.'); return; }
+  localStorage.setItem('scout_profile', JSON.stringify(p));
+  updateSidebarStatus();
+  updateEvalProfileBar();
+  renderProfilePanel();
+}
+
+function clearProfile() {
+  if (!confirm('Clear your profile?')) return;
+  localStorage.removeItem('scout_profile');
+  updateSidebarStatus();
+  updateEvalProfileBar();
+  renderProfilePanel();
+}
+
+async function handleScan(input) {
+  const files = Array.from(input.files);
+  if (!files.length) return;
+  const key = getKey();
+  if (!key) { alert('Connect your API key first.'); return; }
+  const statusEl = document.getElementById('scan-status');
+  const loadEl = document.getElementById('scan-loading');
+  statusEl.textContent = files.length + ' file' + (files.length > 1 ? 's' : '') + ' selected';
+  statusEl.className = 'scan-status';
+  loadEl.classList.add('show');
+
+  const toBase64 = f => new Promise((res, rej) => {
+    const r = new FileReader();
+    r.onload = e => res({ base64: e.target.result.split(',')[1], mediaType: f.type || 'image/png' });
+    r.onerror = rej;
+    r.readAsDataURL(f);
+  });
+
+  try {
+    const images = await Promise.all(files.map(toBase64));
+    const blocks = [];
+    images.forEach((img, i) => {
+      blocks.push({ type: 'text', text: `Screenshot ${i+1} of ${images.length}:` });
+      blocks.push({ type: 'image', source: { type: 'base64', media_type: img.mediaType, data: img.base64 } });
+    });
+    blocks.push({ type: 'text', text: `These are ${images.length} screenshots of someone's professional profile (LinkedIn, resume, or similar). Read all of them and extract the following. Respond ONLY with valid JSON, no markdown:\n{"name":"<full name>","role":"<job title or headline>","skills":"<comma separated list of all skills>","work":"<work history combining all roles, companies, dates visible>","rate":"<hourly rate if visible, else empty>","strengths":"<key strengths and specialties based on their experience and skills>"}` });
+
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+      body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1000, messages: [{ role: 'user', content: blocks }] })
+    });
+
+    if (!res.ok) { const e = await res.json(); throw new Error(e.error?.message || res.status); }
+    const data = await res.json();
+    const text = data.content.map(c => c.text || '').join('').trim();
+    const p = JSON.parse(text.replace(/```json|```/g,'').trim());
+    if (document.getElementById('p-name')) {
+      document.getElementById('p-name').value = p.name || '';
+      document.getElementById('p-role').value = p.role || '';
+      document.getElementById('p-skills').value = p.skills || '';
+      document.getElementById('p-work').value = p.work || '';
+      document.getElementById('p-rate').value = p.rate || '';
+      document.getElementById('p-strengths').value = p.strengths || '';
+    }
+    statusEl.textContent = 'Profile filled in from ' + files.length + ' screenshot' + (files.length > 1 ? 's' : '') + '. Review and save.';
+    statusEl.className = 'scan-status ok';
+  } catch(err) {
+    statusEl.textContent = 'Error: ' + err.message;
+    statusEl.className = 'scan-status err';
+  }
+  loadEl.classList.remove('show');
 }
 
 function setChip(el, group) {
@@ -660,25 +510,13 @@ function setChip(el, group) {
 
 async function callClaude(prompt) {
   const key = getKey();
-  if (!key) { alert('Add your API key first.'); return null; }
+  if (!key) { alert('Add your API key in My Profile first.'); return null; }
   const res = await fetch('https://api.anthropic.com/v1/messages', {
     method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      'x-api-key': key,
-      'anthropic-version': '2023-06-01',
-      'anthropic-dangerous-direct-browser-access': 'true'
-    },
-    body: JSON.stringify({
-      model: 'claude-sonnet-4-20250514',
-      max_tokens: 1500,
-      messages: [{ role: 'user', content: prompt }]
-    })
+    headers: { 'Content-Type': 'application/json', 'x-api-key': key, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' },
+    body: JSON.stringify({ model: 'claude-sonnet-4-20250514', max_tokens: 1500, messages: [{ role: 'user', content: prompt }] })
   });
-  if (!res.ok) {
-    const e = await res.json();
-    throw new Error(e.error?.message || `API error ${res.status}`);
-  }
+  if (!res.ok) { const e = await res.json(); throw new Error(e.error?.message || `API error ${res.status}`); }
   const data = await res.json();
   return data.content.map(c => c.text || '').join('').trim();
 }
@@ -691,35 +529,12 @@ function clearEval() {
 async function runEval() {
   const jd = document.getElementById('jd').value.trim();
   if (!jd) return;
+  if (!getProfile()) { alert('Set up your profile first in My Profile.'); sw('profile', document.getElementById('nav-profile')); return; }
   const load = document.getElementById('eval-load');
   const out = document.getElementById('eval-out');
   load.classList.add('show');
   out.innerHTML = '';
-
-  const prompt = `Evaluate this job post for Nick, a senior product/UX designer seeking fully remote work.
-
-NICK'S PROFILE:
-${PROFILE}
-
-JOB POST:
-${jd}
-
-Respond ONLY with valid JSON, no markdown fences:
-{
-  "score": <0-100>,
-  "verdict": "<Strong fit / Good fit / Possible fit / Poor fit>",
-  "summary": "<2 honest sentences>",
-  "skill_fit": <0-100>,
-  "experience_fit": <0-100>,
-  "role_fit": <0-100>,
-  "match_skills": ["up to 5 matching skills"],
-  "gap_skills": ["skills they want that Nick lacks"],
-  "highlights": ["2-3 specific things that play to Nick's strengths"],
-  "concerns": "<concern or empty string>",
-  "apply_recommendation": "<Yes / Maybe / Skip>",
-  "tailoring_tip": "<1 sentence on what to emphasize>"
-}`;
-
+  const prompt = `Evaluate this job post for a job seeker.\n\nPROFILE:\n${profileToString()}\n\nJOB POST:\n${jd}\n\nRespond ONLY with valid JSON, no markdown:\n{"score":<0-100>,"verdict":"<Strong fit/Good fit/Possible fit/Poor fit>","summary":"<2 honest sentences>","skill_fit":<0-100>,"experience_fit":<0-100>,"role_fit":<0-100>,"match_skills":["up to 5"],"gap_skills":["skills they want that are missing"],"highlights":["2-3 things that play to strengths"],"concerns":"<concern or empty>","apply_recommendation":"<Yes/Maybe/Skip>","tailoring_tip":"<1 sentence>"}`;
   try {
     const text = await callClaude(prompt);
     const r = JSON.parse(text.replace(/```json|```/g,'').trim());
@@ -739,20 +554,9 @@ function renderEval(r) {
   const highlights = (r.highlights||[]).map(h => `<li>${h}</li>`).join('');
   const concern = r.concerns ? `<div class="concern-card">${r.concerns}</div>` : '';
   const recClass = r.apply_recommendation === 'Yes' ? 'rec-yes' : r.apply_recommendation === 'Maybe' ? 'rec-maybe' : 'rec-skip';
-
   document.getElementById('eval-out').innerHTML = `<div class="result">
-    <div class="score-header">
-      <div class="score-badge ${sc}">${r.score}</div>
-      <div class="score-info">
-        <div class="score-verdict">${r.verdict}</div>
-        <div class="score-summary">${r.summary}</div>
-      </div>
-    </div>
-    <div class="bars">
-      ${brow('SKILL FIT', r.skill_fit)}
-      ${brow('EXP. FIT', r.experience_fit)}
-      ${brow('ROLE FIT', r.role_fit)}
-    </div>
+    <div class="score-header"><div class="score-badge ${sc}">${r.score}</div><div class="score-info"><div class="score-verdict">${r.verdict}</div><div class="score-summary">${r.summary}</div></div></div>
+    <div class="bars">${brow('SKILL FIT',r.skill_fit)}${brow('EXP. FIT',r.experience_fit)}${brow('ROLE FIT',r.role_fit)}</div>
     <div class="divider"></div>
     <span class="meta-label">Skills breakdown</span>
     <div class="tags">${matchTags}${gapTags}</div>
@@ -760,69 +564,31 @@ function renderEval(r) {
     ${concern}
     <div class="divider"></div>
     <div class="rec-row">
-      <div>
-        <span class="meta-label">Recommendation</span>
-        <div style="margin-top:4px;">
-          <span class="rec-badge ${recClass}">${r.apply_recommendation}</span>
-        </div>
-        ${r.tailoring_tip ? `<div class="tip-text">${r.tailoring_tip}</div>` : ''}
-      </div>
+      <div><span class="meta-label">Recommendation</span><div style="margin-top:4px;"><span class="rec-badge ${recClass}">${r.apply_recommendation}</span></div>${r.tailoring_tip ? `<div class="tip-text">${r.tailoring_tip}</div>` : ''}</div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-        <button class="btn btn-sm" onclick="document.querySelectorAll('.nav-item')[1].click()">Cover letter</button>
-        <button class="btn btn-sm" onclick="document.querySelectorAll('.nav-item')[2].click()">App questions</button>
+        <button class="btn btn-sm" onclick="sw('cover',document.getElementById('nav-cover'))">Cover letter</button>
+        <button class="btn btn-sm" onclick="sw('questions',document.getElementById('nav-questions'))">App questions</button>
       </div>
     </div>
   </div>`;
 }
 
 function brow(label, val) {
-  return `<div class="bar-row">
-    <span class="bar-label">${label}</span>
-    <div class="bar-track"><div class="bar-fill" style="width:${val}%"></div></div>
-    <span class="bar-pct">${val}%</span>
-  </div>`;
+  return `<div class="bar-row"><span class="bar-label">${label}</span><div class="bar-track"><div class="bar-fill" style="width:${val}%"></div></div><span class="bar-pct">${val}%</span></div>`;
 }
 
 async function genCover() {
   const jd = document.getElementById('cl-jd').value.trim();
   if (!jd) return;
+  if (!getProfile()) { alert('Set up your profile first in My Profile.'); sw('profile', document.getElementById('nav-profile')); return; }
   const load = document.getElementById('cl-load');
   const out = document.getElementById('cl-out');
   load.classList.add('show');
   out.innerHTML = '';
-
-  const prompt = `Write a cover letter for Nick applying to this job.
-
-NICK'S PROFILE:
-${PROFILE}
-
-JOB POST:
-${jd}
-
-TONE: ${tone}
-LENGTH: ${len}
-
-Rules:
-- Open with something specific to the job, never "I am writing to apply" or generic openers
-- Draw on Nick's real experience: LiveBy SaaS platform, Brandzooka redesign, A New Design Co
-- Be specific, not generic
-- Close with a confident next step
-- No em dashes anywhere
-- No corporate fluff, no third-person, no "I am passionate about"
-- First person throughout
-- No "Dear Hiring Manager" or subject line
-
-Output ONLY the cover letter text, nothing else.`;
-
+  const prompt = `Write a cover letter for this job applicant.\n\nPROFILE:\n${profileToString()}\n\nJOB POST:\n${jd}\n\nTONE: ${tone}\nLENGTH: ${len}\n\nRules:\n- Open with something specific to the job\n- Draw on their real experience from the profile\n- Be specific, not generic\n- Close with a confident next step\n- No em dashes anywhere\n- No fluff, no third-person\n- First person throughout\n- No "Dear Hiring Manager" or subject line\n\nOutput ONLY the cover letter text.`;
   try {
     const text = await callClaude(prompt);
-    out.innerHTML = `<div class="output-card">
-      <div class="output-text" id="cl-text">${text}</div>
-      <div class="btn-row" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
-        <button class="btn btn-primary btn-sm" onclick="copyEl('cl-text', this)">Copy</button>
-        <button class="btn btn-sm" onclick="genCover()">Regenerate</button>
-      </div>
-    </div>`;
+    out.innerHTML = `<div class="output-card"><div class="output-text" id="cl-text">${text}</div><div class="btn-row" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);"><button class="btn btn-primary btn-sm" onclick="copyEl('cl-text',this)">Copy</button><button class="btn btn-sm" onclick="genCover()">Regenerate</button></div></div>`;
   } catch(e) {
     out.innerHTML = `<div class="error-card">Error: ${e.message}. Try again.</div>`;
   }
@@ -833,44 +599,16 @@ async function genAnswers() {
   const jd = document.getElementById('q-jd').value.trim();
   const qs = [1,2,3].map(i => document.getElementById('q'+i).value.trim()).filter(Boolean);
   if (!jd || !qs.length) return;
+  if (!getProfile()) { alert('Set up your profile first in My Profile.'); sw('profile', document.getElementById('nav-profile')); return; }
   const load = document.getElementById('qa-load');
   const out = document.getElementById('qa-out');
   load.classList.add('show');
   out.innerHTML = '';
-
-  const qList = qs.map((q, i) => `Question ${i+1}: ${q}`).join('\n\n');
-
-  const prompt = `Write answers to these application questions for Nick.
-
-NICK'S PROFILE:
-${PROFILE}
-
-JOB POST:
-${jd}
-
-QUESTIONS:
-${qList}
-
-Rules:
-- Answer each question directly using Nick's actual experience
-- Reference real work from LiveBy, Brandzooka, A New Design Co where relevant
-- No em dashes anywhere
-- No fluff, no "Great question", no corporate phrases
-- First person, direct, conversational
-- 100-150 words per answer max unless the question clearly needs more
-- Label each answer with the original question text above it
-
-Output ONLY the answers, nothing else.`;
-
+  const qList = qs.map((q,i) => `Question ${i+1}: ${q}`).join('\n\n');
+  const prompt = `Answer these application questions for this job seeker.\n\nPROFILE:\n${profileToString()}\n\nJOB POST:\n${jd}\n\nQUESTIONS:\n${qList}\n\nRules:\n- Answer directly using their actual experience from the profile\n- No em dashes, no fluff\n- First person, direct, conversational\n- 100-150 words per answer max\n- Label each answer with the question above it\n\nOutput ONLY the answers.`;
   try {
     const text = await callClaude(prompt);
-    out.innerHTML = `<div class="output-card">
-      <div class="output-text" id="qa-text">${text}</div>
-      <div class="btn-row" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);">
-        <button class="btn btn-primary btn-sm" onclick="copyEl('qa-text', this)">Copy all</button>
-        <button class="btn btn-sm" onclick="genAnswers()">Regenerate</button>
-      </div>
-    </div>`;
+    out.innerHTML = `<div class="output-card"><div class="output-text" id="qa-text">${text}</div><div class="btn-row" style="margin-top:20px;padding-top:16px;border-top:1px solid var(--border);"><button class="btn btn-primary btn-sm" onclick="copyEl('qa-text',this)">Copy all</button><button class="btn btn-sm" onclick="genAnswers()">Regenerate</button></div></div>`;
   } catch(e) {
     out.innerHTML = `<div class="error-card">Error: ${e.message}. Try again.</div>`;
   }
@@ -886,8 +624,6 @@ function copyEl(id, btn) {
     setTimeout(() => btn.textContent = orig, 1500);
   });
 }
-
-window.onload = initApiArea;
 </script>
 </body>
 </html>
